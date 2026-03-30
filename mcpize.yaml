@@ -2,7 +2,7 @@ version: 1
 runtime: python
 startCommand:
   type: stdio
-  command: /home/bfsg/bfsg-revenue/.venv/bin/python
+  command: python
   args: ["-m", "bfsg_virustotal_mcp.server"]
 credentials:
   - name: VIRUSTOTAL_API_KEY
