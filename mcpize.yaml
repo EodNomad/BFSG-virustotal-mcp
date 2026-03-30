@@ -1,45 +1,19 @@
 version: 1
-name: bfsg-virustotal-mcp
-description: "BFSG VirusTotal MCP Server — IoC Analysis & Threat Intelligence. Scan files, URLs, IPs, and domains against 70+ AV engines. Get malware verdicts, threat labels, and reputation data from your AI assistant."
-
 runtime: python
-entry: src/bfsg_virustotal_mcp/server.py
-
-build:
-  install: pip install -r requirements.txt
-  command: pip install -e .
-
+pythonPath: /home/bfsg/bfsg-revenue/.venv/bin/python
 startCommand:
   type: stdio
-  command: python
+  command: /home/bfsg/bfsg-revenue/.venv/bin/python
   args: ["-m", "bfsg_virustotal_mcp.server"]
-
-bridge:
-  mode: stdio
-
-secrets:
-  - name: VIRUSTOTAL_API_KEY
-    required: true
-    description: "VirusTotal API key — obtain at virustotal.com/gui/my-apikey"
-
 credentials:
-  - name: VIRUSTOTAL_API_KEY
-    required: true
-    docs_url: https://www.virustotal.com/gui/my-apikey
-    mapping:
-      env: VIRUSTOTAL_API_KEY
-    credentials_mode: per_user
-
+  credentials_mode: per_user
 pricing:
-  model: subscription
   tiers:
     - name: free
       price: 0
-      limits:
-        calls_per_day: 100
+      calls_per_day: 100
     - name: pro
       price: 10
       currency: USD
-      interval: month
-      limits:
-        calls_per_day: unlimited
+      period: month
+      calls_per_day: unlimited
