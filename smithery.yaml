@@ -1,0 +1,18 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - virusTotalApiKey
+    properties:
+      virusTotalApiKey:
+        type: string
+        description: "Your VirusTotal API key (virustotal.com/gui/my-apikey)"
+  commandFunction: >
+    (config) => ({
+      command: "python",
+      args: ["-m", "bfsg_virustotal_mcp.server"],
+      env: { VIRUSTOTAL_API_KEY: config.virusTotalApiKey }
+    })
+  exampleConfig:
+    virusTotalApiKey: "your-virustotal-api-key-here"
